@@ -1,19 +1,10 @@
-class Solution(object):
-    def isHappy(self, n):
-        """
-        :type n: int
-        :rtype: bool
-        """
+class Solution:
+    def isHappy(self, n: int) -> bool:
         s=set()
-        while n!=1:
-            if n in s:
-                return False
+        while n!=1 and n not in s:
             s.add(n)
-            total=0
-            while n>0:
-                digit=n%10
-                total+=digit*digit
-                n//=10
-            n=total
-        return True
-        
+            sum=0
+            for i in str(n):
+                sum+=int(i)**2
+            n=sum
+        return n==1
