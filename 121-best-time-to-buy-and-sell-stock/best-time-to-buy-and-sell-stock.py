@@ -3,7 +3,9 @@ class Solution(object):
         
         maxprofit=0
         minprice=prices[0]
-        for i in prices:
-            minprice=min(minprice,i)
-            maxprofit=max(maxprofit,i-minprice)
+        for price in prices:
+            if price<minprice:
+                minprice=price
+            elif price-minprice>maxprofit:
+                maxprofit=price-minprice
         return maxprofit
