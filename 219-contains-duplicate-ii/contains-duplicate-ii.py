@@ -1,7 +1,12 @@
-class Solution:
-    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
-        l=0
+class Solution(object):
+    def containsNearbyDuplicate(self, nums, k):
+        """
+        :type nums: List[int]
+        :type k: int
+        :rtype: bool
+        """
         s=set()
+        l=0
         for r in range(len(nums)):
             if r-l>k:
                 s.remove(nums[l])
