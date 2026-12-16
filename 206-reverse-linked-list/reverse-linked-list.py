@@ -1,15 +1,15 @@
 # Definition for singly-linked list.
-# class ListNode:
+# class ListNode(object):
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
-class Solution:
-    def reverseList(self, head: ListNode | None) -> ListNode | None:
+class Solution(object):
+    def reverseList(self, head):
+        temp=head
         prev=None
-        curr=head
-        while curr:
-            next=curr.next
-            curr.next=prev
-            prev=curr
-            curr=next
+        while head:
+            temp=temp.next
+            head.next=prev
+            prev=head
+            head=temp
         return prev
