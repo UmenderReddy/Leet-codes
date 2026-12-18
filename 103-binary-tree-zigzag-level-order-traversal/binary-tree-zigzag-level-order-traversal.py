@@ -11,7 +11,7 @@ class Solution:
             return []
         q=[]
         q.append(root)
-        left_to_right=True
+        left_to_right=False
         while len(q)>0:
             temp=[]
             for i  in range(len(q)):
@@ -21,8 +21,9 @@ class Solution:
                 if cnode.right:
                     q.append(cnode.right)
                 temp.append(cnode.val)
-            if not left_to_right:
+            if left_to_right:
                 temp.reverse()
-            ans.append(temp)
             left_to_right=not left_to_right
+            ans.append(temp)
+             
         return ans
