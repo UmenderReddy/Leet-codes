@@ -1,23 +1,19 @@
-class Solution:
-    def dfs(self,grid,i,j):
-        if i<0 or j<0 or i>=len(grid) or j>=len(grid[0]) or grid[i][j]!=1:
-            return 0
-        grid[i][j]=0
-        area=1
-
-        area+=self.dfs(grid,i+1,j)
-        area+=self.dfs(grid,i-1,j)
-        area+=self.dfs(grid,i,j+1)
-        area+=self.dfs(grid,i,j-1)
-        return area
-    def maxAreaOfIsland(self, grid: list[list[int]]) -> int:
-        m=len(grid)
-        n=len(grid[0])
-        max_area=0
-        for i in range(m):
-            for j in range(n):
-                if grid[i][j]==1:
-                    area=self.dfs(grid,i,j)
-                    max_area=max(max_area,area)
-        return max_area
-        
+class Solution(object):
+    def maxAreaOfIsland(self, grid):
+        row=len(grid)
+        col=len(grid[0])
+        ans=0
+        def dfs(r,c):
+            if -1 in (r,c) or r==row or c==col or grid[r][c]!=1:
+                return 0
+            grid[r][c]=0
+            return (1+
+                    dfs(r-1,c)+
+                    dfs(r+1,c)+
+                    dfs(r,c-1)+
+                    dfs(r,c+1))
+        for i in range(row):
+                for j in range(col):
+                    if grid[i][j]==1:
+                        ans=max(ans,dfs(i,j))
+        return ans
