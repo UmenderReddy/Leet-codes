@@ -1,20 +1,16 @@
-class Solution:
-    def dfs(self, image, i, j, color, orgcol):
-        if i < 0 or j < 0 or i >= len(image) or j >= len(image[0]) or image[i][j] != orgcol:
-            return
-
-        image[i][j] = color
-
-        self.dfs(image, i+1, j, color, orgcol)
-        self.dfs(image, i-1, j, color, orgcol)
-        self.dfs(image, i, j+1, color, orgcol)
-        self.dfs(image, i, j-1, color, orgcol)
-
-    def floodFill(self, image: list[list[int]], sr: int, sc: int, color: int) -> list[list[int]]:
-        if image[sr][sc] == color:
+class Solution(object):
+    def floodFill(self, image, sr, sc, color):
+        old=image[sr][sc]
+        if old==color:
             return image
-
-      
-        self.dfs(image, sr, sc, color, image[sr][sc])
-
+        row,col=len(image),len(image[0])
+        def dfs(r,c):
+            if -1 in (r,c) or r==row or c==col or image[r][c]!=old:
+                return
+            image[r][c]=color
+            dfs(r-1,c)
+            dfs(r+1,c)
+            dfs(r,c-1)
+            dfs(r,c+1)
+        dfs(sr,sc)
         return image
