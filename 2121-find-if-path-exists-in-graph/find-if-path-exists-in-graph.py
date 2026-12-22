@@ -11,8 +11,6 @@ class Solution:
             if curr==destination:
                 return True
             for nei in adj[curr]:
-                if nei==destination:
-                    return True
                 if nei not in visited:
                     q.append(nei)
                     visited.add(nei)
